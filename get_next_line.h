@@ -18,10 +18,17 @@
 # endif
 
 # include <unistd.h>
+# include <stdlib.h>
 
 char	*get_next_line(int fd);
-char	*get_line(char **buffer);
+char	*ft_get_line(char **buffer);
+char	*ft_strchr(char *str, int c);
+char	*ft_strjoin(char **buffer, char *line);
 
-void	create_list(char **buffer, size_t fd);
+void	create_line(char **buffer, size_t fd);
+
+int		ft_strlen(char *str);
+
+size_t	ft_strlcpy(char *dst, char *src, size_t size);
 
 #endif

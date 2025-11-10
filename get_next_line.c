@@ -12,12 +12,15 @@
 
 #include "get_next_line.h"
 
-char	*get_line(char **buffer)
+char	*ft_get_line(char **buffer)
 {
 	char	*line;
 	char	*nl_pos;
 	int		i;
 
+	line = NULL;
+	nl_pos = NULL;
+	i = 0;
 	if (!*buffer)
 		return (NULL);
 	nl_pos = ft_strchr(*buffer, '\n');
@@ -38,25 +41,25 @@ char	*get_line(char **buffer)
 	return (line);
 }
 
-void	create_list(char **buffer, size_t fd)
+void	create_line(char **buffer, size_t fd)
 {
-	char	*list;
+	char	*line;
 	int		ch_read;
 
 	while (!ft_strchr(*buffer, '\n'))
 	{
-		list = malloc(BUFFER_SIZE + 1);
-		if (!list)
+		line = malloc(BUFFER_SIZE + 1);
+		if (!line)
 			return ;
-		ch_read = read(fd, list, BUFFER_SIZE);
+		ch_read = read(fd, line, BUFFER_SIZE);
 		if (!ch_read)
 		{
-			free(list);
+			free(line);
 			return ;
 		}
-		list[ch_read] = '\0';
-		ft_strjoin(buffer, list);
-		free (list);
+		line[ch_read] = '\0';
+		ft_strjoin(buffer, line);
+		free (line);
 	}
 }
 
@@ -71,11 +74,12 @@ char	*get_next_line(int fd)
 	create_line(&buffer, fd);
 	if (buffer == NULL)
 		return (NULL);
-	line = get_line(&buffer);
+	line = ft_get_line(&buffer);
 	if (!line)
 	{
 		free(buffer);
 		buffer = NULL;
 		return (NULL);
 	}
+	return (line);
 }

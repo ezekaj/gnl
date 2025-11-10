@@ -24,21 +24,23 @@ int	ft_strlen(char *str)
 
 char	*ft_strchr(char *str, int c)
 {
-	char	*res;
+	size_t	i;
 
-	res = NULL;
-	while (*str)
+	i = 0;
+	if (!str)
+		return (NULL);
+	while (str[i])
 	{
-		if (*str == c)
-			res = *str;
-		str++;
+		if (str[i] == (char) c)
+			return ((char *)(str + i));
+		i++;
 	}
-	return (res);
+	return (NULL);
 }
 
-size_t	ft_strlcpy(char	*dst, const char *src, size_t size)
+size_t	ft_strlcpy(char	*dst, char *src, size_t size)
 {
-	int	i;
+	size_t	i;
 
 	i = 0;
 	if (size == 0)
@@ -50,4 +52,30 @@ size_t	ft_strlcpy(char	*dst, const char *src, size_t size)
 	}
 	dst[i] = '\0';
 	return (ft_strlen(src));
+}
+
+char	*ft_strjoin(char **buffer, char *line)
+{
+	size_t	i;
+	size_t	j;
+	char	*ns;
+
+	i = -1;
+	j = -1;
+	if (!*buffer)
+	{
+		*buffer = malloc(1);
+		(*buffer)[0] = 0;
+	}
+	ns = malloc(ft_strlen(line) + ft_strlen(*buffer) + 1);
+	if (!ns)
+		return (NULL);
+	while ((*buffer)[++i])
+		ns[i] = (*buffer)[i];
+	while (line[++j])
+		ns[i + j] = line[j];
+	ns[i + j] = 0;
+	free(*buffer);
+	*buffer = ns;
+	return (*buffer);
 }
