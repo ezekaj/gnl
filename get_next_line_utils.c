@@ -35,3 +35,19 @@ char	*ft_strchr(char *str, int c)
 	}
 	return (res);
 }
+
+size_t	ft_strlcpy(char	*dst, const char *src, size_t size)
+{
+	int	i;
+
+	i = 0;
+	if (size == 0)
+		return (ft_strlen(src));
+	while (i < size - 1 && src[i])
+	{
+		dst[i] = src[i];
+		i++;
+	}
+	dst[i] = '\0';
+	return (ft_strlen(src));
+}
