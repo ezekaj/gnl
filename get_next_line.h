@@ -17,6 +17,9 @@
 #  define BUFFER_SIZE 42
 # endif
 
+# include <unistd.h>
+
 char	*get_next_line(int fd);
+void	create_list(char **buffer, size_t fd);
 
 #endif
