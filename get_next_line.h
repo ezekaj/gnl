@@ -20,6 +20,8 @@
 # include <unistd.h>
 
 char	*get_next_line(int fd);
+char	*get_line(char **buffer);
+
 void	create_list(char **buffer, size_t fd);
 
 #endif
