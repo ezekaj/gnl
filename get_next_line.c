@@ -18,4 +18,6 @@ char	*get_next_line(int fd)
 	char			*line;
 
 	line = NULL;
+	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, line, 0) < 0)
+		return (free(buffer), buffer = NULL, NULL);
 }
