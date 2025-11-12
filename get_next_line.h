@@ -19,13 +19,15 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <fcntl.h>
+# include <stdio.h>
 
 char	*get_next_line(int fd);
 char	*ft_get_line(char **buffer);
 char	*ft_strchr(char *str, int c);
 char	*ft_strjoin(char **buffer, char *line);
 
-void	create_line(char **buffer, size_t fd);
+void	create_line(char **buffer, int fd);
 
 int		ft_strlen(char *str);
 
