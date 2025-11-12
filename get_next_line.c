@@ -25,7 +25,7 @@ char	*ft_get_line(char **buffer)
 		return (NULL);
 	nl_pos = ft_strchr(*buffer, '\n');
 	if (nl_pos)
-		i = line - *buffer + 1;
+		i = nl_pos - *buffer + 1;
 	else
 		i = ft_strlen(*buffer);
 	line = malloc(i + 1);
@@ -41,7 +41,7 @@ char	*ft_get_line(char **buffer)
 	return (line);
 }
 
-void	create_line(char **buffer, size_t fd)
+void	create_line(char **buffer, int fd)
 {
 	char	*line;
 	int		ch_read;
@@ -83,3 +83,27 @@ char	*get_next_line(int fd)
 	}
 	return (line);
 }
+
+// int	main(void)
+// {
+// 	int		fd;
+// 	char	*line;
+
+// 	fd = open("file.txt", O_RDONLY);
+// 	if (fd < 0)
+// 	{
+// 		if (fd < 0)
+// 		{
+// 			perror("Failed to open file");
+// 			return (1);
+// 		}
+// 	}
+// 	while (line != NULL)
+// 	{
+// 		line = get_next_line(fd);
+// 		printf("%s", line);
+// 		free(line);
+// 	}
+// 	close(fd);
+// 	return (0);
+// }
