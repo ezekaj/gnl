@@ -64,21 +64,23 @@ char	*ft_strjoin(char **buffer, char *line)
 	size_t	j;
 	char	*ns;
 
-	i = -1;
-	j = -1;
-	if (!*buffer)
-	{
-		*buffer = malloc(1);
-		(*buffer)[0] = 0;
-	}
+	i = 0;
+	j = 0;
 	ns = malloc(ft_strlen(line) + ft_strlen(*buffer) + 1);
 	if (!ns)
+	{
+		free(*buffer);
+		*buffer = NULL;
 		return (NULL);
-	while ((*buffer)[++i])
+	}
+	while ((*buffer) && (*buffer)[i])
+	{
 		ns[i] = (*buffer)[i];
-	while (line[++j])
-		ns[i + j] = line[j];
-	ns[i + j] = 0;
+		i++;
+	}
+	while (line[j])
+		ns[i++] = line[j++];
+	ns[i] = '\0';
 	free(*buffer);
 	*buffer = ns;
 	return (*buffer);
