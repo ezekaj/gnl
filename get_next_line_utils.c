@@ -16,6 +16,8 @@ int	ft_strlen(char *str)
 {
 	int	i;
 
+	if (!str)
+		return (0);
 	i = 0;
 	while (str[i])
 		i++;
@@ -35,6 +37,8 @@ char	*ft_strchr(char *str, int c)
 			return ((char *)(str + i));
 		i++;
 	}
+	if ((char)c == '\0')
+		return ((char *)(str + i));
 	return (NULL);
 }
 
