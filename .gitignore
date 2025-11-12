@@ -1,0 +1,13 @@
+*.o
+*.out
+*.a
+gnl_test
+gnl_bonus_test
+main_test.c
+main_bonus_test.c
+test.txt
+test1.txt
+test2.txt
+gnlTester/
+.vscode/
+.DS_Store
