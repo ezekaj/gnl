@@ -52,7 +52,7 @@ void	create_line(char **buffer, int fd)
 		if (!line)
 			return ;
 		ch_read = read(fd, line, BUFFER_SIZE);
-		if (!ch_read)
+		if (ch_read <= 0)
 		{
 			free(line);
 			return ;
