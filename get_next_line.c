@@ -12,98 +12,111 @@
 
 #include "get_next_line.h"
 
-char	*ft_get_line(char **buffer)
+static char	*append_chunk(char *stash, char *chunk, ssize_t bytes)
+{
+	char	*joined;
+
+	chunk[bytes] = '\0';
+	joined = ft_strjoin(stash, chunk);
+	if (!joined)
+	{
+		free(chunk);
+		free(stash);
+		return (NULL);
+	}
+	free(chunk);
+	free(stash);
+	return (joined);
+}
+
+static char	*read_until_newline(int fd, char *stash)
+{
+	char	*chunk;
+	ssize_t	bytes;
+
+	while (!stash || !ft_strchr(stash, '\n'))
+	{
+		chunk = malloc(BUFFER_SIZE + 1);
+		if (!chunk)
+			return (free(stash), NULL);
+		bytes = read(fd, chunk, BUFFER_SIZE);
+		if (bytes <= 0)
+		{
+			free(chunk);
+			if (bytes < 0)
+				return (free(stash), NULL);
+			break ;
+		}
+		stash = append_chunk(stash, chunk, bytes);
+		if (!stash)
+			return (NULL);
+	}
+	return (stash);
+}
+
+static char	*extract_line(char *stash)
 {
 	char	*line;
-	char	*nl_pos;
-	int		i;
+	char	*nl;
+	size_t	len;
 
-	line = NULL;
-	nl_pos = NULL;
-	i = 0;
-	if (!*buffer)
+	if (!stash || *stash == '\0')
 		return (NULL);
-	nl_pos = ft_strchr(*buffer, '\n');
-	if (nl_pos)
-		i = nl_pos - *buffer + 1;
+	nl = ft_strchr(stash, '\n');
+	if (nl)
+		len = (size_t)(nl - stash) + 1;
 	else
-		i = ft_strlen(*buffer);
-	line = malloc(i + 1);
+		len = ft_strlen(stash);
+	line = malloc(len + 1);
 	if (!line)
 		return (NULL);
-	ft_strlcpy(line, *buffer, i + 1);
-	ft_strlcpy(*buffer, *buffer + i, ft_strlen(*buffer) - i + 1);
-	if (**buffer == 0)
-	{
-		free(*buffer);
-		*buffer = NULL;
-	}
+	ft_strlcpy(line, stash, len + 1);
 	return (line);
 }
 
-void	create_line(char **buffer, int fd)
+static char	*trim_stash(char *stash)
 {
-	char	*line;
-	int		ch_read;
+	char	*nl;
+	char	*rest;
+	size_t	len;
 
-	while (!ft_strchr(*buffer, '\n'))
+	nl = ft_strchr(stash, '\n');
+	if (!nl)
 	{
-		line = malloc(BUFFER_SIZE + 1);
-		if (!line)
-			return ;
-		ch_read = read(fd, line, BUFFER_SIZE);
-		if (ch_read <= 0)
-		{
-			free(line);
-			return ;
-		}
-		line[ch_read] = '\0';
-		ft_strjoin(buffer, line);
-		free (line);
+		free(stash);
+		return (NULL);
 	}
+	len = ft_strlen(nl + 1);
+	rest = malloc(len + 1);
+	if (!rest)
+	{
+		free(stash);
+		return (NULL);
+	}
+	ft_strlcpy(rest, nl + 1, len + 1);
+	free(stash);
+	return (rest);
 }
 
 char	*get_next_line(int fd)
 {
-	static char		*buffer;
-	char			*line;
+	static char	*stash;
+	char		*line;
 
-	line = NULL;
-	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, line, 0) < 0)
-		return (free(buffer), buffer = NULL, NULL);
-	create_line(&buffer, fd);
-	if (buffer == NULL)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	line = ft_get_line(&buffer);
-	if (!line)
+	stash = read_until_newline(fd, stash);
+	if (!stash)
+		return (NULL);
+	if (stash[0] == '\0')
 	{
-		free(buffer);
-		buffer = NULL;
+		free(stash);
+		stash = NULL;
 		return (NULL);
 	}
+	line = extract_line(stash);
+	if (!line)
+		return (free(stash), stash = NULL, NULL);
+	stash = trim_stash(stash);
 	return (line);
 }
-
-// int	main(void)
-// {
-// 	int		fd;
-// 	char	*line;
-
-// 	fd = open("file.txt", O_RDONLY);
-// 	if (fd < 0)
-// 	{
-// 		if (fd < 0)
-// 		{
-// 			perror("Failed to open file");
-// 			return (1);
-// 		}
-// 	}
-// 	while (line != NULL)
-// 	{
-// 		line = get_next_line(fd);
-// 		printf("%s", line);
-// 		free(line);
-// 	}
-// 	close(fd);
-// 	return (0);
-// }
