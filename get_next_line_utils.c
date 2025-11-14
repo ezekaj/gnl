@@ -12,9 +12,9 @@
 
 #include "get_next_line.h"
 
-int	ft_strlen(char *str)
+size_t	ft_strlen(char *str)
 {
-	int	i;
+	size_t	i;
 
 	if (!str)
 		return (0);
@@ -33,23 +33,25 @@ char	*ft_strchr(char *str, int c)
 		return (NULL);
 	while (str[i])
 	{
-		if (str[i] == (char) c)
-			return ((char *)(str + i));
+		if (str[i] == (char)c)
+			return (str + i);
 		i++;
 	}
 	if ((char)c == '\0')
-		return ((char *)(str + i));
+		return (str + i);
 	return (NULL);
 }
 
-size_t	ft_strlcpy(char	*dst, char *src, size_t size)
+size_t	ft_strlcpy(char *dst, char *src, size_t size)
 {
 	size_t	i;
 
+	if (!dst || !src)
+		return (0);
 	i = 0;
 	if (size == 0)
 		return (ft_strlen(src));
-	while (i < size - 1 && src[i])
+	while (i + 1 < size && src[i])
 	{
 		dst[i] = src[i];
 		i++;
@@ -58,30 +60,28 @@ size_t	ft_strlcpy(char	*dst, char *src, size_t size)
 	return (ft_strlen(src));
 }
 
-char	*ft_strjoin(char **buffer, char *line)
+char	*ft_strjoin(char *s1, char *s2)
 {
+	char	*join;
+	size_t	len1;
+	size_t	len2;
 	size_t	i;
 	size_t	j;
-	char	*ns;
 
-	i = 0;
-	j = 0;
-	ns = malloc(ft_strlen(line) + ft_strlen(*buffer) + 1);
-	if (!ns)
-	{
-		free(*buffer);
-		*buffer = NULL;
+	len1 = ft_strlen(s1);
+	len2 = ft_strlen(s2);
+	join = malloc(len1 + len2 + 1);
+	if (!join)
 		return (NULL);
-	}
-	while ((*buffer) && (*buffer)[i])
+	i = 0;
+	while (s1 && i < len1)
 	{
-		ns[i] = (*buffer)[i];
+		join[i] = s1[i];
 		i++;
 	}
-	while (line[j])
-		ns[i++] = line[j++];
-	ns[i] = '\0';
-	free(*buffer);
-	*buffer = ns;
-	return (*buffer);
+	j = 0;
+	while (s2 && j < len2)
+		join[i++] = s2[j++];
+	join[i] = '\0';
+	return (join);
 }
